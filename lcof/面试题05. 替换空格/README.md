@@ -59,6 +59,39 @@ class Solution {
 }
 ```
 
+使用 char[]:
+
+```java
+public String replaceSpace(String s) {
+    if (s == null){
+        return null;
+    }
+ 
+    char[] array = s.toCharArray();
+    int count = 0;
+    for (char c : array){
+        if (c == ' '){
+            count++;
+        }
+    }
+ 
+    char[] newArray = new char[array.length - count + count * 3];
+    int pointer = newArray.length - 1;
+    for (int j = array.length - 1; j >= 0; j--){
+        if (array[j] != ' '){
+            newArray[pointer--] = array[j];
+            continue;
+        }
+        newArray[pointer--] = '0';
+        newArray[pointer--] = '2';
+        newArray[pointer--] = '%';
+    }
+ 
+    return new String(newArray);
+}
+```
+
+
 ### **JavaScript**
 
 使用字符串内置方法：
