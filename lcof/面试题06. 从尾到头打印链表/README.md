@@ -110,6 +110,42 @@ class Solution {
 }
 ```
 
+递归实现：
+
+```java
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) { val = x; }
+ * }
+ */
+class Solution {
+    public int[] reversePrint(ListNode head) {
+        List<Integer> values = new ArrayList<Integer>();
+        printNode(head, values);
+
+        int[] result = new int[values.size()];
+        int index = 0;
+        for (Integer ele : values){
+            result[index++] = ele;
+        }
+        return result;
+    }
+
+    private void printNode(ListNode head, List<Integer> values){
+        if (head != null){
+            Integer val = head.val;
+            if (head.next != null){
+                printNode(head.next, values);
+            }
+            values.add(val);
+        }
+    }
+}
+```
+
 ### **JavaScript**
 
 ```js
